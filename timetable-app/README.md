@@ -24,6 +24,18 @@ database location (default `data/timetable.db`, created on first run). `HOST` de
 npm test
 ```
 
+### End-to-end tests (Playwright, TIME-27)
+
+Browser tests for the congratulations animation live in `../tests/` (Chromium only). They start the
+server on port 4127 with a temporary database, so real data is untouched:
+
+```bash
+cd ../tests
+npm install
+npx playwright install chromium   # first run only
+npm test
+```
+
 ## Frontend development
 
 The UI is a React + Tailwind app in `frontend/`, built with Vite into `public/` (which `server.js`
@@ -53,6 +65,9 @@ working without an install.
 - Export the selected day as CSV, or print it (print styles hide the forms and controls)
 - Input validation: real calendar dates, `HH:MM` times, titles 1-100 characters, task duration 5-480
   minutes, break 0-120 minutes, at most 50 tasks. `24:00` is accepted as an end time only
+- Completing all of today's tasks shows a congratulations notice with a one-time entrance animation,
+  icon pop and soft shimmer; it replays on undo and re-complete, and falls back to an opacity-only
+  fade under `prefers-reduced-motion` (TIME-27)
 - Known limitations: the UI has not been verified in a real browser (no browser tooling was available
   while building it — see `docs/testing.md`); generate still accepts a boolean `priority` (coerced to a
   number); a JSON array body gets a misleading error message

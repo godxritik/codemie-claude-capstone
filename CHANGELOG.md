@@ -20,6 +20,10 @@ All notable changes delivered through the SDLC pipeline are recorded here by the
   category colour chips with text/icon identity, and a confirm-dialog component replacing `window.confirm`
   (direct request, outside the SDLC pipeline)
 
+- Animated congratulations notice when all of today's tasks are done: entrance, icon pop and single
+  shimmer, replays on undo/re-complete, opacity-only under `prefers-reduced-motion`; other notices
+  unchanged. Adds Playwright e2e tests in `tests/` (TIME-27)
+
 ### Changed
 - BREAKING: `POST /api/generate` now returns `201 {entries, unscheduled:[{title, minutes, reason}]}` instead of a bare entries array
 - BREAKING: server binds to `127.0.0.1` by default (was all interfaces); set `HOST=0.0.0.0` to expose it
