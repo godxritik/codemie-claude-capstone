@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, CalendarDays, LayoutGrid, Rows3 } from 'lucide-react';
 import { api } from './lib/api.js';
 import { toISODate, addDays } from './lib/dateUtils.js';
@@ -21,7 +21,12 @@ export default function App() {
   const [busy, setBusy] = useState(false);
 
   const notifyError = useCallback((err) => setNotice({ type: 'error', message: err.message || 'Something went wrong' }), []);
-  const notifySuccess = useCallback((message) => setNotice({ type: 'success', message }), []);
+  const noticeSeq = useRef(0);
+  const notifySuccess = useCallback(
+    (message, opts = {}) =>
+      setNotice({ type: 'success', message, variant: opts.variant, id: ++noticeSeq.current }),
+    [],
+  );
 
   const refreshEntries = useCallback(async () => {
     try {
