@@ -72,7 +72,7 @@ export default function ScheduleView({ date, entries, categories, busy, run, ref
     if (isTask && checked) {
       const nowEligible = isCongratsEligible(next);
       if (!wasEligible && nowEligible) {
-        notifySuccess?.('Congratulations — you finished all tasks for today!');
+        notifySuccess?.('Congratulations — you finished all tasks for today!', { variant: 'congrats' });
       }
     }
   }

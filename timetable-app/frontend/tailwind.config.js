@@ -84,10 +84,33 @@ export default {
           '0%': { opacity: 0, transform: 'translateY(4px)' },
           '100%': { opacity: 1, transform: 'translateY(0)' },
         },
+        'congrats-in': {
+          '0%': { opacity: '0', transform: 'translateY(8px) scale(0.98)' },
+          '60%': { opacity: '1' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'congrats-fade': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'icon-pop': {
+          '0%': { opacity: '0', transform: 'scale(0.6)' },
+          '60%': { opacity: '1', transform: 'scale(1.12)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        'shimmer-sweep': {
+          '0%': { opacity: '0', transform: 'translateX(-100%)' },
+          '30%': { opacity: '1' },
+          '100%': { opacity: '0', transform: 'translateX(100%)' },
+        },
       },
       animation: {
         blob: 'blob 18s infinite ease-in-out',
         'fade-in': 'fade-in 0.2s ease-out',
+        'congrats-in': 'congrats-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        'congrats-fade': 'congrats-fade 300ms ease-out both',
+        'icon-pop': 'icon-pop 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both',
+        'shimmer-sweep': 'shimmer-sweep 1000ms ease-in-out 400ms both',
       },
     },
   },

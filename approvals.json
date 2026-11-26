@@ -2,159 +2,67 @@
   "project": "timetable-app",
   "phases": {
     "analysis": {
-      "status": "approved",
-      "iteration": 1,
+      "status": "pending",
+      "iteration": 0,
       "artifacts": [],
-      "reviewer": "Ritik Gaur",
-      "decidedAt": "2026-11-20T08:37:28.839Z",
-      "comments": [
-        "Report file not written (subagent Write refused); report delivered as text in the session.",
-        "Approved as-is by human; accepted recommended scope (TIME-14, TIME-3, TIME-5, TIME-4, TIME-12) and decisions D1-D8 as proposed"
-      ],
-      "jira": [
-        "TIME-2",
-        "TIME-3",
-        "TIME-4",
-        "TIME-5",
-        "TIME-6",
-        "TIME-7",
-        "TIME-8",
-        "TIME-9",
-        "TIME-10",
-        "TIME-11",
-        "TIME-12",
-        "TIME-13",
-        "TIME-14",
-        "TIME-15",
-        "TIME-16",
-        "TIME-17",
-        "TIME-18",
-        "TIME-19",
-        "TIME-20",
-        "TIME-21",
-        "TIME-22",
-        "TIME-23",
-        "TIME-24",
-        "TIME-25"
-      ]
+      "jira": [],
+      "reviewer": null,
+      "decidedAt": null,
+      "comments": []
     },
     "plan": {
-      "status": "approved",
-      "iteration": 1,
-      "artifacts": [
-        "docs/plan/implementation-plan.md",
-        "docs/plan/pull-request-draft.md"
-      ],
-      "reviewer": "Ritik Gaur",
-      "decidedAt": "2026-11-20T08:43:25.871Z",
-      "comments": [
-        "Approved as-is by human; open items (127.0.0.1 binding, S->M resize, scheduler module) left to developer judgement within plan"
-      ],
-      "jira": [
-        "TIME-2",
-        "TIME-3",
-        "TIME-4",
-        "TIME-5",
-        "TIME-12",
-        "TIME-14"
-      ]
+      "status": "pending",
+      "iteration": 0,
+      "artifacts": [],
+      "jira": [],
+      "reviewer": null,
+      "decidedAt": null,
+      "comments": []
     },
     "design": {
-      "status": "approved",
-      "iteration": 1,
-      "artifacts": [
-        "docs/design/architecture.md",
-        "docs/design/high-level-design.md",
-        "docs/design/low-level-design.md",
-        "docs/design/wireframes.md"
-      ],
-      "reviewer": "Ritik Gaur",
-      "decidedAt": "2026-11-20T08:52:37.807Z",
-      "comments": [
-        "Approved by human with all recommendations accepted: Q1 bind 127.0.0.1 as WI-14, Q2 resize S->M, Q4 scheduler.js, A1-A7, forward-only cursor (E5), input border darkening and disabled submit during requests"
-      ],
-      "jira": [
-        "TIME-2",
-        "TIME-3",
-        "TIME-4",
-        "TIME-5",
-        "TIME-12",
-        "TIME-14"
-      ]
+      "status": "pending",
+      "iteration": 0,
+      "artifacts": [],
+      "jira": [],
+      "reviewer": null,
+      "decidedAt": null,
+      "comments": []
     },
     "development": {
-      "status": "approved",
-      "iteration": 2,
-      "artifacts": [
-        "timetable-app/server.js",
-        "timetable-app/scheduler.js",
-        "timetable-app/public/app.js",
-        "timetable-app/public/index.html",
-        "timetable-app/public/style.css",
-        "timetable-app/test/api.test.js",
-        "timetable-app/test/scheduler.test.js",
-        "docs/development/dev-notes.md"
-      ],
-      "reviewer": "Ritik Gaur",
-      "decidedAt": "2026-11-20T09:25:57.944Z",
-      "comments": [
-        "12 commits f74daec..f4358a8 on feature/TIME-2-planner-hardening-and-edit; npm test 41/41 pass; UI not run in a browser (WI-12 pending)",
-        "Approved by human; UI browser verification deferred to the tester phase (WI-12)",
-        "User requested implementation of backlog stories TIME-6, TIME-7, TIME-8, TIME-9, TIME-10 (branch feature/TIME-2-backlog-templates-copy-summary-export); TIME-1, TIME-11, TIME-13 deleted from Jira",
-        "Approved by human: backlog TIME-6..TIME-10 implemented on feature/TIME-2-backlog-templates-copy-summary-export (commits 38a2d78..55e5ea4); npm test 60/60; UI not browser-verified"
-      ],
-      "jira": [
-        "TIME-14",
-        "TIME-5",
-        "TIME-4",
-        "TIME-3",
-        "TIME-12"
-      ]
+      "status": "pending",
+      "iteration": 0,
+      "artifacts": [],
+      "jira": [],
+      "reviewer": null,
+      "decidedAt": null,
+      "comments": []
     },
     "review": {
-      "status": "approved",
-      "iteration": 1,
-      "artifacts": [
-        "docs/review/code-review.md"
-      ],
-      "reviewer": "Ritik Gaur",
-      "decidedAt": "2026-11-20T09:06:43.467Z",
-      "comments": [
-        "Verdict APPROVED: 0 blocker, 0 major, 4 minor, 2 nit",
-        "Approved by human; minor items noted for follow-up (Number() coercion for minutes/priority, JSON array body, path-traversal test, UI test coverage)"
-      ],
-      "jira": [
-        "TIME-2"
-      ]
+      "status": "pending",
+      "iteration": 0,
+      "artifacts": [],
+      "jira": [],
+      "reviewer": null,
+      "decidedAt": null,
+      "comments": []
     },
     "testing": {
-      "status": "approved",
-      "iteration": 1,
-      "artifacts": [
-        "docs/testing/test-report.md",
-        "docs/testing/manual-ui-verification.md"
-      ],
-      "reviewer": "Ritik Gaur",
-      "decidedAt": "2026-11-20T09:08:17.041Z",
-      "comments": [
-        "Verdict PARTIAL: npm test 41/41; UI checklist 13 steps NOT RUN (no browser); API probes R2 PASS, R4 PASS, category check PASS; R1 observed (priority:true accepted)",
-        "Approved as PARTIAL: npm test 41/41; UI checklist NOT RUN (no browser); R1 boolean priority still accepted, open"
-      ]
+      "status": "pending",
+      "iteration": 0,
+      "artifacts": [],
+      "jira": [],
+      "reviewer": null,
+      "decidedAt": null,
+      "comments": []
     },
     "documentation": {
-      "status": "approved",
-      "iteration": 1,
-      "artifacts": [
-        "timetable-app/README.md",
-        "CHANGELOG.md",
-        "docs/documentation/delivery-summary.md"
-      ],
-      "reviewer": "Ritik Gaur",
-      "decidedAt": "2026-11-20T09:10:50.755Z",
-      "comments": [
-        "Committed d76212c TIME-23; npm test 41/41; Jira transitions not done (workflow has no In Testing; UI not browser-verified)",
-        "Approved by human; Jira stories left In Progress; user asked to commit to git at intervals during work"
-      ]
+      "status": "pending",
+      "iteration": 0,
+      "artifacts": [],
+      "jira": [],
+      "reviewer": null,
+      "decidedAt": null,
+      "comments": []
     }
   }
 }
