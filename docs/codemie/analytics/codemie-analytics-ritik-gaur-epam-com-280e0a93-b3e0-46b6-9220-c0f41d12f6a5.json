@@ -1,0 +1,896 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-23T11:54:03.883Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 2,
+      "durationMs": 2783655,
+      "turns": 42,
+      "files": 11,
+      "netLines": 80,
+      "toolCallsTotal": 42,
+      "toolSuccessRate": 92.9,
+      "totalCostUSD": 0.200651507,
+      "cacheReadCostUSD": 0.040877327000000005,
+      "pricedSessions": 2
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 2,
+        "priced": 2,
+        "withLog": 2
+      }
+    ],
+    "userEmail": "ritik_gaur@epam.com",
+    "periodStart": "2026-11-23T05:00:00.110Z",
+    "periodEnd": "2026-11-23T05:37:56.778Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5-63141e01-9c28-4000-a82e-94ab8de3611b",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "create a new agent as pr-agent who manages all the git workflows,",
+      "project": "C:\\Users\\RitikGaur\\Desktop\\Claude code capstone",
+      "branch": "develop",
+      "startTime": 1795410000110,
+      "durationMs": 2276668,
+      "turns": 34,
+      "fileOps": 10,
+      "linesAdded": 85,
+      "linesRemoved": 6,
+      "linesModified": 0,
+      "netLines": 79,
+      "filesChanged": 3,
+      "filesWritten": 2,
+      "filesEdited": 2,
+      "toolCallsTotal": 35,
+      "toolCallsSuccess": 33,
+      "toolCallsFailure": 2,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "languages": [
+        "markdown",
+        "json",
+        "javascript"
+      ],
+      "tools": [
+        {
+          "toolName": "Bash",
+          "totalCalls": 18,
+          "successCount": 16,
+          "failureCount": 2,
+          "successRate": 88.88888888888889
+        },
+        {
+          "toolName": "Read",
+          "totalCalls": 6,
+          "successCount": 6,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Edit",
+          "totalCalls": 6,
+          "successCount": 6,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Glob",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Write",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Grep",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 68,
+        "output": 13715,
+        "cacheRead": 1745318,
+        "cacheCreation": 92698,
+        "cacheCreation1h": 92698,
+        "total": 1851799
+      },
+      "costUSD": 0.192677332,
+      "cacheReadCostUSD": 0.03468592200000001,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-5-5",
+          "tokens": {
+            "input": 10,
+            "output": 3694,
+            "cacheRead": 174016,
+            "cacheCreation": 25164,
+            "cacheCreation1h": 25164,
+            "total": 202884
+          },
+          "costUSD": 0.1550176,
+          "unpriced": false
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "tokens": {
+            "input": 58,
+            "output": 10021,
+            "cacheRead": 1571302,
+            "cacheCreation": 67534,
+            "cacheCreation1h": 67534,
+            "total": 1648915
+          },
+          "costUSD": 0.037659732,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RitikGaur\\.claude\\projects\\C--Users-RitikGaur-Desktop-Claude-code-capstone\\63141e01-9c28-4000-a82e-94ab8de3611b.jsonl",
+      "costSeries": [
+        {
+          "t": 1795410556037,
+          "cost": 0.0750282,
+          "tokens": 36451
+        },
+        {
+          "t": 1795410559112,
+          "cost": 0.08799610000000001,
+          "tokens": 74436
+        },
+        {
+          "t": 1795410562790,
+          "cost": 0.10439890000000002,
+          "tokens": 115030
+        },
+        {
+          "t": 1795410579975,
+          "cost": 0.1344711,
+          "tokens": 158530
+        },
+        {
+          "t": 1795410593089,
+          "cost": 0.1550176,
+          "tokens": 202884
+        },
+        {
+          "t": 1795410689597,
+          "cost": 0.16503508,
+          "tokens": 247732
+        },
+        {
+          "t": 1795410697831,
+          "cost": 0.167113728,
+          "tokens": 296410
+        },
+        {
+          "t": 1795410702507,
+          "cost": 0.16829761399999998,
+          "tokens": 345871
+        },
+        {
+          "t": 1795410772876,
+          "cost": 0.16903349199999998,
+          "tokens": 395634
+        },
+        {
+          "t": 1795410774271,
+          "cost": 0.16971152099999998,
+          "tokens": 445596
+        },
+        {
+          "t": 1795410926142,
+          "cost": 0.17061451099999997,
+          "tokens": 496691
+        },
+        {
+          "t": 1795410931429,
+          "cost": 0.17164804899999997,
+          "tokens": 548699
+        },
+        {
+          "t": 1795410933083,
+          "cost": 0.17243472499999996,
+          "tokens": 600893
+        },
+        {
+          "t": 1795410935283,
+          "cost": 0.17316313399999997,
+          "tokens": 653346
+        },
+        {
+          "t": 1795410942056,
+          "cost": 0.17387517499999997,
+          "tokens": 706013
+        },
+        {
+          "t": 1795410947687,
+          "cost": 0.17468017699999996,
+          "tokens": 759256
+        },
+        {
+          "t": 1795410958792,
+          "cost": 0.17546124299999996,
+          "tokens": 812876
+        },
+        {
+          "t": 1795411061767,
+          "cost": 0.17643071699999996,
+          "tokens": 867160
+        },
+        {
+          "t": 1795411064966,
+          "cost": 0.17767959099999997,
+          "tokens": 923153
+        },
+        {
+          "t": 1795411070913,
+          "cost": 0.17878753299999997,
+          "tokens": 979988
+        },
+        {
+          "t": 1795411076749,
+          "cost": 0.18032446399999996,
+          "tokens": 1039874
+        },
+        {
+          "t": 1795411081552,
+          "cost": 0.18122971999999996,
+          "tokens": 1100241
+        },
+        {
+          "t": 1795411083773,
+          "cost": 0.18207162699999996,
+          "tokens": 1160895
+        },
+        {
+          "t": 1795411086722,
+          "cost": 0.18289203999999995,
+          "tokens": 1221824
+        },
+        {
+          "t": 1795411146973,
+          "cost": 0.18365487899999994,
+          "tokens": 1282887
+        },
+        {
+          "t": 1795411150463,
+          "cost": 0.18438565299999993,
+          "tokens": 1344040
+        },
+        {
+          "t": 1795411290298,
+          "cost": 0.18513127699999993,
+          "tokens": 1405324
+        },
+        {
+          "t": 1795411306735,
+          "cost": 0.18589154199999994,
+          "tokens": 1466749
+        },
+        {
+          "t": 1795411308870,
+          "cost": 0.18671563999999993,
+          "tokens": 1528481
+        },
+        {
+          "t": 1795411315574,
+          "cost": 0.18751756199999994,
+          "tokens": 1590441
+        },
+        {
+          "t": 1795411348279,
+          "cost": 0.18849470299999993,
+          "tokens": 1652925
+        },
+        {
+          "t": 1795411354611,
+          "cost": 0.18972399699999992,
+          "tokens": 1716690
+        },
+        {
+          "t": 1795411364143,
+          "cost": 0.19156680499999992,
+          "tokens": 1783950
+        },
+        {
+          "t": 1795411373946,
+          "cost": 0.19267733199999992,
+          "tokens": 1851799
+        }
+      ],
+      "dispatches": [
+        {
+          "kind": "command",
+          "name": "model",
+          "start": 1795410603114,
+          "durationMs": 0,
+          "id": "command:9ac353fa-53ea-4308-afa7-17f426ebce1e:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5-63141e01-9c28-4000-a82e-94ab8de3611b",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "list-agents",
+          "start": 1795410868768,
+          "durationMs": 0,
+          "id": "command:a33e01ca-c18b-41c4-9e2f-845205318413:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5-63141e01-9c28-4000-a82e-94ab8de3611b",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "agents",
+          "start": 1795410885834,
+          "durationMs": 0,
+          "id": "command:031e4948-a118-49a3-b1b6-ea084adaec2a:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5-63141e01-9c28-4000-a82e-94ab8de3611b",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "agents",
+          "start": 1795410894794,
+          "durationMs": 0,
+          "id": "command:97ffa26f-fb11-4d80-be2e-eacd7b4b3ad9:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5-63141e01-9c28-4000-a82e-94ab8de3611b",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.18925372000000001,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1795412276778,
+      "rootOwnTokens": {
+        "input": 68,
+        "output": 13715,
+        "cacheRead": 1745318,
+        "cacheCreation": 92698,
+        "cacheCreation1h": 92698,
+        "total": 1851799
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1795410556037,
+          "model": "claude-sonnet-5-5",
+          "costUSD": 0.0750282,
+          "tokens": 36451
+        },
+        {
+          "t": 1795410559112,
+          "model": "claude-sonnet-5-5",
+          "costUSD": 0.0129679,
+          "tokens": 37985
+        },
+        {
+          "t": 1795410562790,
+          "model": "claude-sonnet-5-5",
+          "costUSD": 0.0164028,
+          "tokens": 40594
+        },
+        {
+          "t": 1795410579975,
+          "model": "claude-sonnet-5-5",
+          "costUSD": 0.0300722,
+          "tokens": 43500
+        },
+        {
+          "t": 1795410593089,
+          "model": "claude-sonnet-5-5",
+          "costUSD": 0.0205465,
+          "tokens": 44354
+        },
+        {
+          "t": 1795410689597,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.01001748,
+          "tokens": 44848
+        },
+        {
+          "t": 1795410697831,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00207865,
+          "tokens": 48678
+        },
+        {
+          "t": 1795410702507,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00118389,
+          "tokens": 49461
+        },
+        {
+          "t": 1795410772876,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00073588,
+          "tokens": 49763
+        },
+        {
+          "t": 1795410774271,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00067803,
+          "tokens": 49962
+        },
+        {
+          "t": 1795410926142,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00090299,
+          "tokens": 51095
+        },
+        {
+          "t": 1795410931429,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00103354,
+          "tokens": 52008
+        },
+        {
+          "t": 1795410933083,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00078668,
+          "tokens": 52194
+        },
+        {
+          "t": 1795410935283,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00072841,
+          "tokens": 52453
+        },
+        {
+          "t": 1795410942056,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00071204,
+          "tokens": 52667
+        },
+        {
+          "t": 1795410947687,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.000805,
+          "tokens": 53243
+        },
+        {
+          "t": 1795410958792,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00078107,
+          "tokens": 53620
+        },
+        {
+          "t": 1795411061767,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00096947,
+          "tokens": 54284
+        },
+        {
+          "t": 1795411064966,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00124887,
+          "tokens": 55993
+        },
+        {
+          "t": 1795411070913,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00110794,
+          "tokens": 56835
+        },
+        {
+          "t": 1795411076749,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00153693,
+          "tokens": 59886
+        },
+        {
+          "t": 1795411081552,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00090526,
+          "tokens": 60367
+        },
+        {
+          "t": 1795411083773,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00084191,
+          "tokens": 60654
+        },
+        {
+          "t": 1795411086722,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00082041,
+          "tokens": 60929
+        },
+        {
+          "t": 1795411146973,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00076284,
+          "tokens": 61063
+        },
+        {
+          "t": 1795411150463,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00073077,
+          "tokens": 61153
+        },
+        {
+          "t": 1795411290298,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00074562,
+          "tokens": 61284
+        },
+        {
+          "t": 1795411306735,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00076027,
+          "tokens": 61425
+        },
+        {
+          "t": 1795411308870,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.0008241,
+          "tokens": 61732
+        },
+        {
+          "t": 1795411315574,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00080192,
+          "tokens": 61960
+        },
+        {
+          "t": 1795411348279,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00097714,
+          "tokens": 62484
+        },
+        {
+          "t": 1795411354611,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00122929,
+          "tokens": 63765
+        },
+        {
+          "t": 1795411364143,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00184281,
+          "tokens": 67260
+        },
+        {
+          "t": 1795411373946,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00111053,
+          "tokens": 67849
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [
+        {
+          "name": "agents",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0
+        },
+        {
+          "name": "model",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        },
+        {
+          "name": "list-agents",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        }
+      ],
+      "sessionSource": "Pure chat"
+    },
+    {
+      "sessionId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "set the running script for backend server to npm run dev",
+      "project": "C:\\Users\\RitikGaur\\Desktop\\Claude code capstone",
+      "branch": "develop",
+      "startTime": 1795412281218,
+      "durationMs": 506987,
+      "turns": 8,
+      "fileOps": 1,
+      "linesAdded": 1,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 1,
+      "filesChanged": 1,
+      "filesWritten": 0,
+      "filesEdited": 1,
+      "toolCallsTotal": 7,
+      "toolCallsSuccess": 6,
+      "toolCallsFailure": 1,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "languages": [
+        "json"
+      ],
+      "tools": [
+        {
+          "toolName": "Bash",
+          "totalCalls": 6,
+          "successCount": 5,
+          "failureCount": 1,
+          "successRate": 83.33333333333334
+        },
+        {
+          "toolName": "Edit",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 16,
+        "output": 1595,
+        "cacheRead": 562855,
+        "cacheCreation": 4108,
+        "cacheCreation1h": 4108,
+        "total": 568574
+      },
+      "costUSD": 0.007974175000000002,
+      "cacheReadCostUSD": 0.0061914050000000005,
+      "perModelCost": [
+        {
+          "model": "claude-haiku-5-5",
+          "tokens": {
+            "input": 16,
+            "output": 1595,
+            "cacheRead": 562855,
+            "cacheCreation": 4108,
+            "cacheCreation1h": 4108,
+            "total": 568574
+          },
+          "costUSD": 0.007974175000000002,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RitikGaur\\.claude\\projects\\C--Users-RitikGaur-Desktop-Claude-code-capstone\\f3ef6eed-dc26-4f71-b053-3837970289e2.jsonl",
+      "costSeries": [
+        {
+          "t": 1795412537108,
+          "cost": 0.0011126170000000002,
+          "tokens": 69213
+        },
+        {
+          "t": 1795412542216,
+          "cost": 0.0023298880000000004,
+          "tokens": 139433
+        },
+        {
+          "t": 1795412555131,
+          "cost": 0.0034922030000000006,
+          "tokens": 210512
+        },
+        {
+          "t": 1795412590050,
+          "cost": 0.004387251000000001,
+          "tokens": 281729
+        },
+        {
+          "t": 1795412592944,
+          "cost": 0.005276337000000001,
+          "tokens": 353138
+        },
+        {
+          "t": 1795412595861,
+          "cost": 0.006157305000000001,
+          "tokens": 424724
+        },
+        {
+          "t": 1795412599126,
+          "cost": 0.007061120000000001,
+          "tokens": 496518
+        },
+        {
+          "t": 1795412602683,
+          "cost": 0.007974175,
+          "tokens": 568574
+        }
+      ],
+      "dispatches": [
+        {
+          "kind": "command",
+          "name": "model",
+          "start": 1795410603114,
+          "durationMs": 0,
+          "id": "command:9ac353fa-53ea-4308-afa7-17f426ebce1e:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "list-agents",
+          "start": 1795410868768,
+          "durationMs": 0,
+          "id": "command:a33e01ca-c18b-41c4-9e2f-845205318413:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "agents",
+          "start": 1795410885834,
+          "durationMs": 0,
+          "id": "command:031e4948-a118-49a3-b1b6-ea084adaec2a:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "agents",
+          "start": 1795410894794,
+          "durationMs": 0,
+          "id": "command:97ffa26f-fb11-4d80-be2e-eacd7b4b3ad9:0",
+          "ownerAgentId": "280e0a93-b3e0-46b6-9220-c0f41d12f6a5",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.0072492500000000005,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1795412788205,
+      "rootOwnTokens": {
+        "input": 16,
+        "output": 1595,
+        "cacheRead": 562855,
+        "cacheCreation": 4108,
+        "cacheCreation1h": 4108,
+        "total": 568574
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1795412537108,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00111262,
+          "tokens": 69213
+        },
+        {
+          "t": 1795412542216,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00121727,
+          "tokens": 70220
+        },
+        {
+          "t": 1795412555131,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00116232,
+          "tokens": 71079
+        },
+        {
+          "t": 1795412590050,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00089505,
+          "tokens": 71217
+        },
+        {
+          "t": 1795412592944,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00088909,
+          "tokens": 71409
+        },
+        {
+          "t": 1795412595861,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00088097,
+          "tokens": 71586
+        },
+        {
+          "t": 1795412599126,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00090382,
+          "tokens": 71794
+        },
+        {
+          "t": 1795412602683,
+          "model": "claude-haiku-5-5",
+          "costUSD": 0.00091306,
+          "tokens": 72056
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [
+        {
+          "name": "agents",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0
+        },
+        {
+          "name": "model",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        },
+        {
+          "name": "list-agents",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        }
+      ],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

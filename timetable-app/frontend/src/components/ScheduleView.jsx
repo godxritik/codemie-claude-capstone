@@ -6,7 +6,12 @@ import ConfirmDialog from './ui/ConfirmDialog.jsx';
 import EntryItem from './EntryItem.jsx';
 import { api } from '../lib/api.js';
 
-export default function ScheduleView({ date, entries, categories, busy, run, refresh }) {
+function isCongratsEligible(entries) {
+  const tasks = entries.filter((e) => e.category !== 'break');
+  return tasks.length > 0 && tasks.every((e) => e.done);
+}
+
+export default function ScheduleView({ date, entries, categories, busy, run, refresh, notifySuccess }) {
   const [editingId, setEditingId] = useState(null);
   const [copyTo, setCopyTo] = useState('');
   const [confirm, setConfirm] = useState(null);
@@ -49,6 +54,27 @@ export default function ScheduleView({ date, entries, categories, busy, run, ref
     e.preventDefault();
     if (!copyTo || copyTo === date) return;
     performCopy(false);
+  }
+
+  async function handleToggleDone(entry, checked) {
+    const isTask = entry.category !== 'break';
+    const wasEligible = isTask ? isCongratsEligible(entries) : false;
+
+    await run(() => api.updateEntry(entry.id, { done: checked }));
+
+    const next = await refresh();
+    if (!next) return;
+
+    // TIME-26:
+    // Show congratulations message only when user completes the last remaining incomplete task for today.
+    // - Only evaluate for tasks (non-break entries)
+    // - Only show on transition from "not all done" -> "all done"
+    if (isTask && checked) {
+      const nowEligible = isCongratsEligible(next);
+      if (!wasEligible && nowEligible) {
+        notifySuccess?.('Congratulations — you finished all tasks for today!');
+      }
+    }
   }
 
   return (
@@ -111,6 +137,7 @@ export default function ScheduleView({ date, entries, categories, busy, run, ref
               busy={busy}
               run={run}
               refresh={refresh}
+              onToggleDone={(checked) => handleToggleDone(entry, checked)}
             />
           ))}
         </ul>

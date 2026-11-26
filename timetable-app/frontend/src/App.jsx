@@ -25,9 +25,12 @@ export default function App() {
 
   const refreshEntries = useCallback(async () => {
     try {
-      setEntries(await api.entries(date));
+      const next = await api.entries(date);
+      setEntries(next);
+      return next;
     } catch (err) {
       notifyError(err);
+      return null;
     }
   }, [date, notifyError]);
 
@@ -95,7 +98,15 @@ export default function App() {
         ) : (
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             <div className="flex flex-col gap-6">
-              <ScheduleView date={date} entries={entries} categories={categories} busy={busy} run={run} refresh={refreshEntries} />
+              <ScheduleView
+                date={date}
+                entries={entries}
+                categories={categories}
+                busy={busy}
+                run={run}
+                refresh={refreshEntries}
+                notifySuccess={notifySuccess}
+              />
               <CategorySummary date={date} entries={entries} />
             </div>
             <div className="flex flex-col gap-6">
