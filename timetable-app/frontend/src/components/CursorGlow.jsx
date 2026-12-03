@@ -159,14 +159,17 @@ export default function CursorGlow({
       startLoop();
     };
 
-    const onPointerLeave = () => {
+    // Shared by viewport leave and window blur. fadeOut is idempotent, so
+    // mouseleave and pointerout both firing for the same exit is harmless.
+    const onLeave = () => {
       clearIdle();
       fadeOut();
     };
 
-    const onWindowBlur = () => {
-      clearIdle();
-      fadeOut();
+    // pointerout bubbles for every element change; relatedTarget is null only
+    // when the pointer has left the document.
+    const onPointerOut = (event) => {
+      if (event.relatedTarget === null) onLeave();
     };
 
     const onVisibilityChange = () => {
@@ -192,14 +195,17 @@ export default function CursorGlow({
     }, morphIntervalMs);
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerleave', onPointerLeave);
-    window.addEventListener('blur', onWindowBlur);
+    const root = document.documentElement;
+    root.addEventListener('mouseleave', onLeave);
+    document.addEventListener('pointerout', onPointerOut);
+    window.addEventListener('blur', onLeave);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerleave', onPointerLeave);
-      window.removeEventListener('blur', onWindowBlur);
+      root.removeEventListener('mouseleave', onLeave);
+      document.removeEventListener('pointerout', onPointerOut);
+      window.removeEventListener('blur', onLeave);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       clearIdle();
       window.clearInterval(morphTimer);
