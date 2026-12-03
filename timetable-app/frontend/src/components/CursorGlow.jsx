@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { randomBlobRadius, randomBlobTransform } from '../lib/blob.js';
-
-const COLORS = {
-  teal: '118 171 174', // matches brand-500 (#76ABAE)
-  purple: '168 85 247', // #a855f7 (purple-500, vibrant on dark)
-  green: '34 197 94', // #22c55e
-};
+import { DEFAULT_GLOW_COLOR, lerpStep, resolveGlowRgb } from '../lib/glow.js';
 
 // Must match the opacity transition duration in index.css (#cursor-glow).
 const FADE_MS = 450;
@@ -22,10 +17,11 @@ function prefersReducedMotion() {
  * - Becomes visible while moving
  * - Fades out on idle + on leaving the window / blur
  * - Disabled when prefers-reduced-motion is enabled
+ * - `color` is 'purple' (default) or 'teal'; any other value falls back to purple
  */
 export default function CursorGlow({
   enabled = true,
-  color = 'purple',
+  color = DEFAULT_GLOW_COLOR,
   sizePx = 550,
   blurPx = 80,
   baseOpacity = 0.38,
@@ -36,11 +32,7 @@ export default function CursorGlow({
 } = {}) {
   const [reducedMotion, setReducedMotion] = useState(() => prefersReducedMotion());
 
-  const resolvedRgb = useMemo(() => {
-    if (typeof color === 'string' && color in COLORS) return COLORS[color];
-    // Allow custom rgb triplets like "255 0 0".
-    return typeof color === 'string' ? color : COLORS.teal;
-  }, [color]);
+  const resolvedRgb = useMemo(() => resolveGlowRgb(color), [color]);
 
   const elRef = useRef(null);
   const blobRef = useRef(null);
@@ -109,11 +101,10 @@ export default function CursorGlow({
         // Normalise to 60fps so the follow speed feels identical on 60/120/144Hz.
         const frames = Math.min((now - lastFrameRef.current) / (1000 / 60), 4);
         lastFrameRef.current = now;
-        const k = 1 - (1 - smoothing) ** frames;
 
         if (hasPosition) {
-          const nx = x + (targetX - x) * k;
-          const ny = y + (targetY - y) * k;
+          const nx = lerpStep(x, targetX, smoothing, frames);
+          const ny = lerpStep(y, targetY, smoothing, frames);
           posRef.current.x = nx;
           posRef.current.y = ny;
           // Keep updates GPU-friendly.
