@@ -13,8 +13,8 @@
   /* TIME-28: Cursor glow effect */
   #cursor-glow {
     --cursor-glow-rgb: 168 85 247;
-    --cursor-glow-size: 380px;
-    --cursor-glow-blur: 36px;
+    --cursor-glow-size: 550px;
+    --cursor-glow-blur: 80px;
     --cursor-glow-opacity: 0.38;
 
     position: fixed;
