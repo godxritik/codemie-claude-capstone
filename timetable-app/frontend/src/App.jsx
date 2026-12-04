@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, CalendarDays, LayoutGrid, Rows3 } from 'lucide-react';
 import { api } from './lib/api.js';
 import { toISODate, addDays } from './lib/dateUtils.js';
@@ -10,6 +10,7 @@ import ScheduleView from './components/ScheduleView.jsx';
 import GeneratorPanel from './components/GeneratorPanel.jsx';
 import WeekView from './components/WeekView.jsx';
 import CategorySummary from './components/CategorySummary.jsx';
+import CursorGlow from './components/CursorGlow.jsx';
 
 export default function App() {
   const [date, setDate] = useState(() => toISODate(new Date()));
@@ -21,13 +22,21 @@ export default function App() {
   const [busy, setBusy] = useState(false);
 
   const notifyError = useCallback((err) => setNotice({ type: 'error', message: err.message || 'Something went wrong' }), []);
-  const notifySuccess = useCallback((message) => setNotice({ type: 'success', message }), []);
+  const noticeSeq = useRef(0);
+  const notifySuccess = useCallback(
+    (message, opts = {}) =>
+      setNotice({ type: 'success', message, variant: opts.variant, id: ++noticeSeq.current }),
+    [],
+  );
 
   const refreshEntries = useCallback(async () => {
     try {
-      setEntries(await api.entries(date));
+      const next = await api.entries(date);
+      setEntries(next);
+      return next;
     } catch (err) {
       notifyError(err);
+      return null;
     }
   }, [date, notifyError]);
 
@@ -75,6 +84,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-slate-950 text-slate-100">
+      <CursorGlow color="purple" />
       <BackgroundDecor />
       <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -95,7 +105,15 @@ export default function App() {
         ) : (
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             <div className="flex flex-col gap-6">
-              <ScheduleView date={date} entries={entries} categories={categories} busy={busy} run={run} refresh={refreshEntries} />
+              <ScheduleView
+                date={date}
+                entries={entries}
+                categories={categories}
+                busy={busy}
+                run={run}
+                refresh={refreshEntries}
+                notifySuccess={notifySuccess}
+              />
               <CategorySummary date={date} entries={entries} />
             </div>
             <div className="flex flex-col gap-6">

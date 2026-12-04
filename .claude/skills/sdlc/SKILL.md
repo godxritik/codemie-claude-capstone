@@ -8,17 +8,21 @@ argument-hint: "[start | resume | status | <phase>]"
 
 You are the orchestrator. You do not do phase work yourself: you delegate each phase to its dedicated agent, present the result to the human, record the decision, and only then advance. Subagents cannot spawn subagents, so orchestration stays here in the main session.
 
+## Ticket mode
+
+Run `/sdlc <KEY>` (e.g. `/sdlc TIME-27`) to deliver one Jira task end to end. `<KEY>` must match `^[A-Z][A-Z0-9]+-\d+$`. `<DOCS>` below means `docs/<KEY>/`; all agents write their documents into `<DOCS>/<phase>/`. Without a key (`status`, `<phase>`, or no argument) the pipeline resumes the ticket stored in `approvals.json` (`ticket`), falling back to legacy `docs/<phase>/` paths when none is set.
+
 ## Pipeline
 
 | # | Phase | Agent | Key outputs |
 | - | --- | --- | --- |
-| 1 | analysis | `requirements-analyst` | `docs/analysis/*` |
-| 2 | plan | `planner` | `docs/plan/*` |
-| 3 | design | `designer` | `docs/design/*` |
-| 4 | development | `developer` | code, tests, commits, `docs/development/*` |
-| 5 | review | `code-reviewer` | `docs/review/code-review.md` |
-| 6 | testing | `tester` | `tests/`, `docs/testing/*` |
-| 7 | documentation | `documenter` | README, CHANGELOG, `docs/documentation/*` |
+| 1 | analysis | `requirements-analyst` | `<DOCS>/analysis/*` |
+| 2 | plan | `planner` | `<DOCS>/plan/*` |
+| 3 | design | `designer` | `<DOCS>/design/*` |
+| 4 | development | `developer` | code, tests, commits, `<DOCS>/development/*` |
+| 5 | review | `code-reviewer` | `<DOCS>/review/code-review.md` |
+| 6 | testing | `tester` | `tests/`, `<DOCS>/testing/*` |
+| 7 | documentation | `documenter` | README, CHANGELOG, `<DOCS>/documentation/*` |
 
 State lives in `approvals.json` (schema: `approvals.schema.json`) and `progress.md`. Only `node hooks/approve.js` writes them.
 
@@ -28,7 +32,9 @@ State lives in `approvals.json` (schema: `approvals.schema.json`) and `progress.
 
 After `analysis` returns, parse its `JIRA_KEYS:` line and store them with `--jira KEY` on the `awaiting_approval` call. Stories are created in Jira before human review; if the human requests changes, the analyst updates them in place.
 
-Determine the starting point from the argument: `status` -> print the table from `approvals.json` and stop; `<phase>` -> run just that phase; otherwise start at the first phase whose status is not `approved`.
+**Fetch ticket (ticket mode only, after preflight)**: Jira is required here; if it is unavailable, stop and tell the human. Call `mcp__atlassian__jira_get_issue` for `<KEY>` (summary, description, acceptance criteria, type, status, parent/epic, links, sub-tasks, comments). If not found, stop. Write the result to `docs/<KEY>/ticket.md` (the only file the orchestrator writes) after `node hooks/approve.js --init <KEY>` (creates `docs/<KEY>/`; resets all phases if the ticket differs from the stored one, archiving the old state; resumes if the same). Every agent prompt must then include `TICKET_KEY=<KEY>`, `DOCS_DIR=docs/<KEY>` and the path `docs/<KEY>/ticket.md`. Branches use `feature/<KEY>-<kebab-summary>`.
+
+Determine the starting point from the argument: a Jira key -> fetch the ticket, then run all phases from the first not `approved`; `status` -> print the table from `approvals.json` and stop; `<phase>` -> run just that phase; otherwise start at the first phase whose status is not `approved`.
 
 For each phase, in order:
 
@@ -43,10 +49,10 @@ For each phase, in order:
 
 ## Phase-specific rules
 
-- **review**: if the verdict in `docs/review/code-review.md` is `CHANGES_REQUESTED`, show it to the human; on their go-ahead, re-run `developer` with the review comments (set development to `revision_requested` first, then re-approve it), then re-run `code-reviewer`.
+- **review**: if the verdict in `<DOCS>/review/code-review.md` is `CHANGES_REQUESTED`, show it to the human; on their go-ahead, re-run `developer` with the review comments (set development to `revision_requested` first, then re-approve it), then re-run `code-reviewer`.
 - **testing**: if tests fail, show the failures; the human decides whether to send the work back to `developer` or accept known failures (record that in a comment).
 - **Integrations** (Jira, Confluence, GitHub): agents use MCP tools when available and mark "pending sync" otherwise. Report any "pending sync" items at the end.
 
 ## Finish
 
-After documentation is approved, print the final status table, list all "pending sync" items, and point to `docs/documentation/delivery-summary.md`. Do not push to any remote or publish externally without explicit user instruction.
+After documentation is approved, print the final status table, list all "pending sync" items, and point to `<DOCS>/documentation/delivery-summary.md`. Then close the run with `node hooks/approve.js --reset`: it archives the final state to `docs/<KEY>/approvals.snapshot.json` and resets every phase to `pending` and clears `ticket`, so the next `/sdlc <KEY>` starts a fresh pipeline with all gates closed. Only reset after the human has approved documentation. Do not push to any remote or publish externally without explicit user instruction.

@@ -9,7 +9,7 @@ Goal (see `project-objective.md`): run an agentic SDLC pipeline over `timetable-
 - `.claude/settings.json` - registers the hooks
 - `hooks/` - `check-gate.js` (blocks a phase until the previous one is human-approved), `approve.js` (records state), `log-subagent.js` (activity log)
 - `approvals.json` / `approvals.schema.json` - per-phase HITL state; `progress.md` - live status; `CHANGELOG.md`
-- `docs/<phase>/` - artifacts produced by each phase
+- `docs/<KEY>/<phase>/` - artifacts produced by each phase for Jira task `<KEY>` (plus `docs/<KEY>/ticket.md`, the fetched ticket); run `/sdlc <KEY>`. Legacy `docs/<phase>/` is used only when no ticket is set
 - `timetable-app/` - the application under improvement
 
 ## Jira integration

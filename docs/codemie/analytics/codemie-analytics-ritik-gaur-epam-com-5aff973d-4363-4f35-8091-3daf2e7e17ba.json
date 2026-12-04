@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-25T04:29:22.297Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 290990,
+      "turns": 1,
+      "files": 0,
+      "netLines": 0,
+      "toolCallsTotal": 0,
+      "toolSuccessRate": 0,
+      "totalCostUSD": 0,
+      "cacheReadCostUSD": 0,
+      "pricedSessions": 0
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 0,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "ritik_gaur@epam.com",
+    "periodStart": "2026-11-25T04:24:28.250Z",
+    "periodEnd": "2026-11-25T04:29:19.240Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "5aff973d-4363-4f35-8091-3daf2e7e17ba",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "refine my agents so that, when i give and jira task using /sdlc it should start the task from starting of the sdlc phases and process it throughout the pipeline and then i will give next task",
+      "project": "C:\\Users\\RitikGaur\\Desktop\\Claude-code-capstone",
+      "branch": "develop",
+      "startTime": 1795580668250,
+      "durationMs": 290990,
+      "turns": 1,
+      "fileOps": 0,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 0,
+      "toolCallsSuccess": 0,
+      "toolCallsFailure": 0,
+      "models": [
+        "<synthetic>"
+      ],
+      "languages": [],
+      "tools": [],
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "costUSD": 0,
+      "cacheReadCostUSD": 0,
+      "perModelCost": [],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RitikGaur\\.claude\\projects\\C--Users-RitikGaur-Desktop-Claude-code-capstone\\07e417a0-7b27-417a-b377-b04300e19bfe.jsonl",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1795580959240,
+      "rootOwnTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

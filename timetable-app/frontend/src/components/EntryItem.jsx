@@ -7,7 +7,17 @@ import { api } from '../lib/api.js';
 
 const toForm = (e) => ({ title: e.title, start: e.start, end: e.end, category: e.category });
 
-export default function EntryItem({ entry, categories, editing, onEdit, onCloseEdit, busy, run, refresh }) {
+export default function EntryItem({
+  entry,
+  categories,
+  editing,
+  onEdit,
+  onCloseEdit,
+  busy,
+  run,
+  refresh,
+  onToggleDone,
+}) {
   const editButtonRef = useRef(null);
   const [form, setForm] = useState(() => toForm(entry));
   const [error, setError] = useState(null);
@@ -50,6 +60,15 @@ export default function EntryItem({ entry, categories, editing, onEdit, onCloseE
   }
 
   async function handleToggleDone(checked) {
+    if (onToggleDone) {
+      try {
+        await onToggleDone(checked);
+      } catch (err) {
+        setError({ message: err.message });
+      }
+      return;
+    }
+
     try {
       await run(() => api.updateEntry(entry.id, { done: checked }));
       refresh();

@@ -1,10 +1,52 @@
 // CLI used by the orchestrator to record phase state and human decisions.
 // Usage: node hooks/approve.js <phase> <status> [--reviewer NAME] [--comment TEXT] [--artifact PATH]...
-import { PHASES, STATUSES, readApprovals, writeApprovals, updateProgressTable, appendLog } from './phases.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, PHASES, STATUSES, readApprovals, writeApprovals, updateProgressTable, appendLog } from './phases.js';
 
 const [phase, status, ...rest] = process.argv.slice(2);
+
+// Archive the current run to docs/<ticket>/approvals.snapshot.json and reset every phase to pending.
+function archiveAndReset(data) {
+  if (data.ticket) {
+    const prev = path.join(ROOT, 'docs', data.ticket);
+    fs.mkdirSync(prev, { recursive: true });
+    fs.writeFileSync(path.join(prev, 'approvals.snapshot.json'), JSON.stringify(data, null, 2) + '\n');
+  }
+  for (const { phase: ph } of PHASES) data.phases[ph] = { status: 'pending', iteration: 0, artifacts: [], jira: [], reviewer: null, decidedAt: null, comments: [] };
+}
+
+// --init <KEY>: start (or resume) a run for a Jira ticket. A different ticket gets a fresh pipeline.
+if (phase === '--init') {
+  const key = status;
+  if (!/^[A-Z][A-Z0-9]+-\d+$/.test(key ?? '')) { console.error(`Invalid Jira key: ${key}`); process.exit(1); }
+  const data = readApprovals();
+  fs.mkdirSync(path.join(ROOT, 'docs', key), { recursive: true });
+  if (data.ticket === key) { console.log(`Resuming ${key}`); process.exit(0); }
+  archiveAndReset(data);
+  data.ticket = key;
+  writeApprovals(data);
+  updateProgressTable(data);
+  appendLog(`ticket ${key} initialised (docs/${key}/)`);
+  console.log(`Initialised ${key}: all phases pending, docs/${key}/ created`);
+  process.exit(0);
+}
+
+// --reset: close the current run (after documentation approval) and leave a clean, ticket-less pipeline.
+if (phase === '--reset') {
+  const data = readApprovals();
+  const was = data.ticket ?? 'untracked run';
+  archiveAndReset(data);
+  delete data.ticket;
+  writeApprovals(data);
+  updateProgressTable(data);
+  appendLog(`pipeline reset after ${was}; all gates cleared`);
+  console.log(`Reset: ${was} archived, all phases pending`);
+  process.exit(0);
+}
+
 if (!PHASES.some((p) => p.phase === phase) || !STATUSES.includes(status)) {
-  console.error(`Usage: node hooks/approve.js <${PHASES.map((p) => p.phase).join('|')}> <${STATUSES.join('|')}> [--reviewer N] [--comment T] [--artifact P]`);
+  console.error(`Usage: node hooks/approve.js <${PHASES.map((p) => p.phase).join('|')}> <${STATUSES.join('|')}> [--reviewer N] [--comment T] [--artifact P]\n       node hooks/approve.js --init <JIRA-KEY> | --reset`);
   process.exit(1);
 }
 
