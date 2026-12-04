@@ -52,19 +52,52 @@ Auto-updated by `hooks/approve.js` (phase status) and `hooks/log-subagent.js` (a
 - 2026-11-26T06:51:05.450Z documentation -> approved (by Ritik Gaur): Approved; TIME-27 left In Progress in Jira; Confluence and In Review/In Testing statuses pending sync
 - 2026-11-26T06:51:05.793Z pipeline reset after TIME-27; all gates cleared
 
-## 2026-12-04 — TIME-30 (Dark theme toggle)
+## Update 2026-11-27 (TIME-28)
 
 ### Done
-- Drafted TIME-30 requirements (theme toggle button to switch Light/Dark; proposed acceptance criteria and open questions) and received approval in chat.
-- Drafted TIME-30 design (ThemeProvider + root-level `data-theme` / CSS variables approach; toggle component; persistence explicitly optional) and received approval in chat.
-
-### In Progress
-- Translating the approved requirements/design into repository documentation (e.g., `docs/TIME-30/`) has not been recorded yet.
-
-### Blocked
-- None reported.
+- Requirements for TIME-28 (cursor glow effect: smooth cursor-following glow in purple/teal) documented in chat and approved.
 
 ### Next
-- Write the approved requirements/design into the repo docs location used by the project (confirm expected paths/names).
-- Implement the theme toggle per approved design; confirm toggle placement and whether preference persistence is required.
-- Add/update tests to cover toggle behavior and theme application.
+- Proceed to planning/design/development for TIME-28 based on the approved requirement.
+
+## Update 2026-11-27 (TIME-28) — Sync
+
+### Done
+- Logged TIME-28 requirements approval in `progress.md`.
+- Synced TIME-28 requirements approval note to Confluence page “codemie-capstone project synchronization”.
+
+## Update 2026-11-27 (TIME-28) — Design
+
+### Done
+- Design for TIME-28 (cursor glow effect implementation approach) documented in chat and approved.
+
+### Next
+- Proceed to planning/development for TIME-28 based on the approved design.
+
+## Update 2026-11-27 (TIME-28) — Implementation
+
+### Done
+- TIME-28 cursor glow effect implementation verified and approved.
+- Implementation details documented in `docs/TIME-28/implementation.md`.
+
+### Next
+- Sync this implementation approval update to Confluence page “codemie-capstone project synchronization”.
+
+## Update 2026-11-27 (TIME-28) — Code Review
+
+### Done
+- TIME-28 code review approved.
+- Code review recorded in `docs/TIME-28/code-review.md`.
+
+### Next
+- Sync this code review approval update to Confluence page “codemie-capstone project synchronization”.
+
+## Update 2026-11-27 (TIME-28) — Testing
+
+### Done
+- TIME-28 unit tests added and approved (`timetable-app/test/cursorGlow.test.js`).
+- TIME-28 unit test run reported 4/4 new tests passed (0 failed).
+- Command executed (per test report): `cd timetable-app && node --no-warnings --test test/` (runner reported 65 tests passed overall).
+
+### Next
+- Sync this testing approval update to Confluence page “codemie-capstone project synchronization”.
