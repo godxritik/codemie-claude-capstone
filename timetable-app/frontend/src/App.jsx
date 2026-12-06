@@ -11,6 +11,8 @@ import GeneratorPanel from './components/GeneratorPanel.jsx';
 import WeekView from './components/WeekView.jsx';
 import CategorySummary from './components/CategorySummary.jsx';
 import CursorGlow from './components/CursorGlow.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
+import { DEFAULT_THEME, PERSIST_THEME, applyTheme, isTheme, nextTheme, safeStorage, writeStoredTheme } from './lib/theme.js';
 
 export default function App() {
   const [date, setDate] = useState(() => toISODate(new Date()));
@@ -20,6 +22,11 @@ export default function App() {
   const [templates, setTemplates] = useState([]);
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  // The pre-paint script in index.html has already set data-theme; read it back.
+  const [theme, setTheme] = useState(() => {
+    const t = document.documentElement.getAttribute('data-theme');
+    return isTheme(t) ? t : DEFAULT_THEME;
+  });
 
   const notifyError = useCallback((err) => setNotice({ type: 'error', message: err.message || 'Something went wrong' }), []);
   const noticeSeq = useRef(0);
@@ -59,6 +66,11 @@ export default function App() {
     if (view === 'day') refreshEntries();
   }, [date, view, refreshEntries]);
 
+  // Two frames so styles are computed with transitions off before the class is removed.
+  useEffect(() => {
+    applyTheme(document.documentElement, theme, (fn) => requestAnimationFrame(() => requestAnimationFrame(fn)));
+  }, [theme]);
+
   useEffect(() => {
     document.title = `${date} · My Day Timetable`;
   }, [date]);
@@ -75,6 +87,13 @@ export default function App() {
     } finally {
       setBusy(false);
     }
+  }
+
+  // Persist only on a user click, so an OS-derived first theme is not locked in.
+  function toggleTheme() {
+    const next = nextTheme(theme);
+    setTheme(next);
+    if (PERSIST_THEME) writeStoredTheme(safeStorage(window), next);
   }
 
   function goToDate(d) {
@@ -95,6 +114,7 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-2 no-print">
             <DateNav date={date} onChange={goToDate} />
             <ViewTabs view={view} setView={setView} />
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
           </div>
         </header>
 
