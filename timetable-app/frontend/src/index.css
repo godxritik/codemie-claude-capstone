@@ -90,6 +90,11 @@
     mix-blend-mode: screen;
   }
 
+  /* Q-6: screen blend is near invisible on the cream background, so multiply in light. */
+  html[data-theme="light"] #cursor-glow {
+    mix-blend-mode: multiply;
+  }
+
   /* The blob lives on a child so its rotate/scale pivot around the blob's own
      centre instead of shifting the positioned (translated) parent.
      The component picks a new random border-radius/rotate/scale every ~1.8s and
