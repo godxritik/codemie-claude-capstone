@@ -23,13 +23,24 @@ All notable changes delivered through the SDLC pipeline are recorded here by the
 - Animated congratulations notice when all of today's tasks are done: entrance, icon pop and single
   shimmer, replays on undo/re-complete, opacity-only under `prefers-reduced-motion`; other notices
   unchanged. Adds Playwright e2e tests in `tests/` (TIME-27)
+- TIME-30: dark/light theme toggle button in the header (default dark, first visit follows the OS preference,
+  choice stored in `localStorage` key `timetable-theme`, pre-paint script in `index.html`, print always
+  light, no colour transition under `prefers-reduced-motion`); adds `frontend/src/lib/theme.js`,
+  `ThemeToggle.jsx`, `test/theme.test.js` and Playwright `tests/e2e/theme-toggle.spec.js`
 
 ### Changed
+- TIME-30: UI colours now come from CSS variables in `frontend/src/index.css` remapped per theme; removed hard-coded `[color-scheme:dark]` from form controls; `public/` rebuilt
 - BREAKING: `POST /api/generate` now returns `201 {entries, unscheduled:[{title, minutes, reason}]}` instead of a bare entries array
 - BREAKING: server binds to `127.0.0.1` by default (was all interfaces); set `HOST=0.0.0.0` to expose it
 - The app is no longer dependency-free end-to-end: `frontend/` has its own `npm install`/`npm run build`
   step (React, Tailwind, Vite). `server.js` itself still has zero runtime dependencies, and `npm start`/
   `npm test` at the project root still need no install.
+
+### Fixed
+- TIME-31: light theme Work chip contrast raised from 3.63:1 to at least 4.5:1 (TIME-30)
+- TIME-32: light theme Break chip contrast raised from 4.31:1 to at least 4.5:1 (TIME-30)
+- TIME-33: light theme Day Planner eyebrow contrast raised from 4.21:1 to at least 4.5:1 (TIME-30)
+- TIME-34: dark theme toggle label contrast raised from 2.56:1 to at least 4.5:1 (TIME-30)
 
 ### Removed
 - The vanilla JS/HTML/CSS frontend (`public/index.html`, `public/app.js`, `public/style.css`), replaced
