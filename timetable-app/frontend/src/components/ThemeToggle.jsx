@@ -13,7 +13,7 @@ export default function ThemeToggle({ theme, onToggle }) {
         aria-pressed={pressed}
         className={`flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-all duration-150
           hover:scale-[1.03] motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400
-          ${pressed ? 'bg-brand-500 text-white shadow-md shadow-brand-500/30' : 'text-slate-300 hover:bg-white/10'}`}
+          ${pressed ? 'bg-brand-500 text-[#1c2127] shadow-md shadow-brand-500/30' : 'text-slate-300 hover:bg-white/10'}`}
       >
         <Icon size={15} aria-hidden="true" /> Dark theme
       </button>
