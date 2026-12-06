@@ -93,7 +93,7 @@ export default function ScheduleView({ date, entries, categories, busy, run, ref
               value={copyTo}
               onChange={(e) => setCopyTo(e.target.value)}
               aria-label="Copy this day to date"
-              className="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-sm text-slate-100 outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-brand-400"
+              className="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
             />
             <Button type="submit" variant="ghost" disabled={!hasEntries || !copyTo || copyTo === date} aria-label="Copy day to selected date">
               <CopyIcon size={15} /> Copy

@@ -3,11 +3,70 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  /* TIME-30: theme variables as R G B channels (see tailwind.config.js). Dark values equal the
+     original hex values, so the dark theme is unchanged. */
+  :root {
+    --tt-white: 255 255 255;
+    --tt-slate-50: 246 243 236;
+    --tt-slate-100: 239 232 221;
+    --tt-slate-200: 216 208 192;
+    --tt-slate-300: 191 182 163;
+    --tt-slate-400: 163 155 137;
+    --tt-slate-500: 140 133 117;
+    --tt-slate-600: 107 100 86;
+    --tt-slate-700: 74 85 96;
+    --tt-slate-800: 60 69 80;
+    --tt-slate-900: 48 56 65;
+    --tt-slate-950: 28 33 39;
+    --tt-brand-300: 174 207 208;
+    --tt-brand-400: 139 185 187;
+    --tt-emerald-200: 220 235 235;
+    --tt-emerald-300: 195 221 221;
+    --tt-sky-300: 174 207 208;
+    --tt-violet-300: 139 185 187;
+    --tt-rose-200: 255 208 186;
+    --tt-rose-300: 255 171 133;
+    --tt-amber-200: 255 220 194;
+    --tt-amber-300: 255 189 143;
+    --tt-pink-300: 255 205 184;
     color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --tt-white: 48 56 65;
+    --tt-slate-50: 28 33 39;
+    --tt-slate-100: 48 56 65;
+    --tt-slate-200: 60 69 80;
+    --tt-slate-300: 74 85 96;
+    --tt-slate-400: 107 100 86;
+    --tt-slate-500: 107 100 86;
+    --tt-slate-600: 163 155 137;
+    --tt-slate-700: 191 182 163;
+    --tt-slate-800: 216 208 192;
+    --tt-slate-900: 239 232 221;
+    --tt-slate-950: 246 243 236;
+    --tt-brand-300: 58 90 96;
+    --tt-brand-400: 76 116 122;
+    --tt-emerald-200: 42 67 71;
+    --tt-emerald-300: 58 90 96;
+    --tt-sky-300: 58 90 96;
+    --tt-violet-300: 42 67 71;
+    --tt-rose-200: 150 40 10;
+    --tt-rose-300: 170 50 15;
+    --tt-amber-200: 140 60 0;
+    --tt-amber-300: 140 60 0;
+    --tt-pink-300: 165 55 30;
   }
   body {
     @apply min-h-screen bg-slate-950 text-slate-100 antialiased;
+  }
+
+  /* AC9, NFR-2: a theme swap never animates colours, for every user. */
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
   }
 
   /* TIME-28: Cursor glow effect */
@@ -29,6 +88,11 @@
     will-change: transform, opacity;
     z-index: 0;
     mix-blend-mode: screen;
+  }
+
+  /* Q-6: screen blend is near invisible on the cream background, so multiply in light. */
+  html[data-theme="light"] #cursor-glow {
+    mix-blend-mode: multiply;
   }
 
   /* The blob lives on a child so its rotate/scale pivot around the blob's own
@@ -63,6 +127,33 @@
 }
 
 @media print {
+  /* Q-5: print is always light, whatever the active theme. */
+  html[data-theme] {
+    color-scheme: light;
+    --tt-white: 48 56 65;
+    --tt-slate-50: 28 33 39;
+    --tt-slate-100: 48 56 65;
+    --tt-slate-200: 60 69 80;
+    --tt-slate-300: 74 85 96;
+    --tt-slate-400: 107 100 86;
+    --tt-slate-500: 107 100 86;
+    --tt-slate-600: 163 155 137;
+    --tt-slate-700: 191 182 163;
+    --tt-slate-800: 216 208 192;
+    --tt-slate-900: 239 232 221;
+    --tt-slate-950: 246 243 236;
+    --tt-brand-300: 58 90 96;
+    --tt-brand-400: 76 116 122;
+    --tt-emerald-200: 42 67 71;
+    --tt-emerald-300: 58 90 96;
+    --tt-sky-300: 58 90 96;
+    --tt-violet-300: 42 67 71;
+    --tt-rose-200: 150 40 10;
+    --tt-rose-300: 170 50 15;
+    --tt-amber-200: 140 60 0;
+    --tt-amber-300: 140 60 0;
+    --tt-pink-300: 165 55 30;
+  }
   html,
   body {
     background: white;

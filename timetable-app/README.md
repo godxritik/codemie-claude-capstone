@@ -24,9 +24,13 @@ database location (default `data/timetable.db`, created on first run). `HOST` de
 npm test
 ```
 
-### End-to-end tests (Playwright, TIME-27)
+Last verified run (TIME-30): 81 tests, 81 pass, 0 fail.
 
-Browser tests for the congratulations animation live in `../tests/` (Chromium only). They start the
+### End-to-end tests (Playwright, TIME-27, TIME-30)
+
+Browser tests live in `../tests/e2e/` (Chromium only): `congrats.spec.js` (congratulations animation),
+`cursor-glow.spec.js` and `theme-toggle.spec.js` (theme toggle, TIME-30; Gherkin in
+`../tests/features/TIME-30-theme-toggle.feature`). The full suite is 44 tests, all passing at last run. They start the
 server on port 4127 with a temporary database, so real data is untouched:
 
 ```bash
@@ -68,6 +72,12 @@ working without an install.
 - Completing all of today's tasks shows a congratulations notice with a one-time entrance animation,
   icon pop and soft shimmer; it replays on undo and re-complete, and falls back to an opacity-only
   fade under `prefers-reduced-motion` (TIME-27)
+- Dark/light theme toggle (TIME-30): a `Dark theme` button (Moon/Sun icon) after the view tabs, with
+  `aria-pressed`. Dark is the default. On a first visit the OS `prefers-color-scheme` is followed (dark if
+  there is no preference); the choice is stored in `localStorage` key `timetable-theme` only when you click
+  the toggle, and a stored value wins on later visits. An inline script in `index.html` sets the theme
+  before first paint (no flash). Printing is always light and hides the toggle. Under
+  `prefers-reduced-motion` the theme changes with no colour transition. Frontend only, no API change
 - Known limitations: the UI has not been verified in a real browser (no browser tooling was available
   while building it — see `docs/testing.md`); generate still accepts a boolean `priority` (coerced to a
   number); a JSON array body gets a misleading error message
@@ -104,6 +114,7 @@ scheduler.js  Pure task-placement logic used by /api/generate
 summary.js    Pure week/category summary helpers
 export.js     CSV builder for /api/export
 frontend/     React + Tailwind UI source (Vite); builds into public/
+              (theme: src/lib/theme.js, src/components/ThemeToggle.jsx, CSS variables in src/index.css)
 public/       Built frontend (served as static files; generated, do not hand-edit)
-test/         API and unit tests (node:test)
+test/         API and unit tests (node:test); `test/theme.test.js` covers the theme helpers
 ```

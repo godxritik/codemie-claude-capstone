@@ -52,7 +52,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
               onChange={(e) => setForm((f) => ({ ...f, start: e.target.value }))}
               required
               aria-invalid={error?.field === 'start'}
-              className={`${inputClass(error?.field === 'start')} [color-scheme:dark]`}
+              className={`${inputClass(error?.field === 'start')}`}
             />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
@@ -63,7 +63,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
               onChange={(e) => setForm((f) => ({ ...f, end: e.target.value }))}
               required
               aria-invalid={error?.field === 'end'}
-              className={`${inputClass(error?.field === 'end')} [color-scheme:dark]`}
+              className={`${inputClass(error?.field === 'end')}`}
             />
           </label>
         </div>
@@ -72,7 +72,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
           <select
             value={form.category}
             onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-            className={`${inputClass(false)} [color-scheme:dark]`}
+            className={`${inputClass(false)}`}
           >
             {categories.map((c) => (
               <option key={c} value={c}>{categoryMeta(c).label}</option>

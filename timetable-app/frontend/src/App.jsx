@@ -11,6 +11,8 @@ import GeneratorPanel from './components/GeneratorPanel.jsx';
 import WeekView from './components/WeekView.jsx';
 import CategorySummary from './components/CategorySummary.jsx';
 import CursorGlow from './components/CursorGlow.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
+import { DEFAULT_THEME, PERSIST_THEME, applyTheme, isTheme, nextTheme, safeStorage, writeStoredTheme } from './lib/theme.js';
 
 export default function App() {
   const [date, setDate] = useState(() => toISODate(new Date()));
@@ -20,6 +22,11 @@ export default function App() {
   const [templates, setTemplates] = useState([]);
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  // The pre-paint script in index.html has already set data-theme; read it back.
+  const [theme, setTheme] = useState(() => {
+    const t = document.documentElement.getAttribute('data-theme');
+    return isTheme(t) ? t : DEFAULT_THEME;
+  });
 
   const notifyError = useCallback((err) => setNotice({ type: 'error', message: err.message || 'Something went wrong' }), []);
   const noticeSeq = useRef(0);
@@ -59,6 +66,11 @@ export default function App() {
     if (view === 'day') refreshEntries();
   }, [date, view, refreshEntries]);
 
+  // Two frames so styles are computed with transitions off before the class is removed.
+  useEffect(() => {
+    applyTheme(document.documentElement, theme, (fn) => requestAnimationFrame(() => requestAnimationFrame(fn)));
+  }, [theme]);
+
   useEffect(() => {
     document.title = `${date} · My Day Timetable`;
   }, [date]);
@@ -77,6 +89,13 @@ export default function App() {
     }
   }
 
+  // Persist only on a user click, so an OS-derived first theme is not locked in.
+  function toggleTheme() {
+    const next = nextTheme(theme);
+    setTheme(next);
+    if (PERSIST_THEME) writeStoredTheme(safeStorage(window), next);
+  }
+
   function goToDate(d) {
     setDate(d);
     setView('day');
@@ -89,12 +108,13 @@ export default function App() {
       <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-300/80">Day Planner</p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-300">Day Planner</p>
             <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">My Day Timetable</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2 no-print">
             <DateNav date={date} onChange={goToDate} />
             <ViewTabs view={view} setView={setView} />
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
           </div>
         </header>
 
@@ -147,7 +167,7 @@ function DateNav({ date, onChange }) {
         value={date}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Selected date"
-        className="rounded-lg bg-transparent px-2 py-1.5 text-sm text-slate-100 outline-none [color-scheme:dark]"
+        className="rounded-lg bg-transparent px-2 py-1.5 text-sm text-slate-100 outline-none"
       />
       <Button variant="subtle" className="px-2" aria-label="Next day" onClick={() => onChange(addDays(date, 1))}>
         <ChevronRight size={18} />

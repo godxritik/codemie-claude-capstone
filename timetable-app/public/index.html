@@ -3,10 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // Pre-paint theme (TIME-30): constants must equal frontend/src/lib/theme.js (test/theme.test.js).
+    (function () {
+      var KEY = 'timetable-theme';
+      var DEFAULT = 'dark';
+      var FOLLOW_OS = true;
+      var PERSIST = true;
+      var theme = null;
+      if (PERSIST) {
+        try {
+          var s = window.localStorage.getItem(KEY);
+          if (s === 'dark' || s === 'light') theme = s;
+        } catch (e) {}
+      }
+      if (!theme && FOLLOW_OS && window.matchMedia) {
+        if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme || DEFAULT);
+    })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2213%22>🗓️</text></svg>" />
   <title>My Day Timetable</title>
-  <script type="module" crossorigin src="/assets/index-Dble_eN9.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DCzoLOFO.css">
+  <script type="module" crossorigin src="/assets/index-Bvk6qXcK.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cv9quBM9.css">
 </head>
 <body>
   <div id="root"></div>

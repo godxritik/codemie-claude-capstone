@@ -169,7 +169,7 @@ export default function GeneratorPanel({ date, categories, templates, entries, b
               value={start}
               onChange={(e) => setStart(e.target.value)}
               required
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-brand-400"
+              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
             />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">

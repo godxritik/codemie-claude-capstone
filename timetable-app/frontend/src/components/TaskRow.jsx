@@ -29,7 +29,7 @@ export default function TaskRow({ task, index, categories, error, onChange, onRe
         value={task.priority}
         onChange={(e) => onChange(index, { priority: e.target.value })}
         aria-label={`Task ${index + 1} priority`}
-        className={`${cellClass(false)} [color-scheme:dark]`}
+        className={`${cellClass(false)}`}
       >
         <option value={1}>High</option>
         <option value={2}>Medium</option>
@@ -39,7 +39,7 @@ export default function TaskRow({ task, index, categories, error, onChange, onRe
         value={task.category}
         onChange={(e) => onChange(index, { category: e.target.value })}
         aria-label={`Task ${index + 1} category`}
-        className={`${cellClass(false)} [color-scheme:dark]`}
+        className={`${cellClass(false)}`}
       >
         {categories.map((c) => (
           <option key={c} value={c}>{categoryMeta(c).label}</option>

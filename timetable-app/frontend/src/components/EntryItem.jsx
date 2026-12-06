@@ -109,7 +109,7 @@ export default function EntryItem({
                 value={form.start}
                 onChange={(e) => setForm((f) => ({ ...f, start: e.target.value }))}
                 aria-invalid={error?.field === 'start'}
-                className={`${fieldClass(error?.field === 'start')} [color-scheme:dark]`}
+                className={`${fieldClass(error?.field === 'start')}`}
               />
             </label>
             <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
@@ -128,7 +128,7 @@ export default function EntryItem({
             <select
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-              className={`${fieldClass(false)} [color-scheme:dark]`}
+              className={`${fieldClass(false)}`}
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{categoryMeta(c).label}</option>
