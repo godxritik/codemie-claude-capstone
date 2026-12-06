@@ -167,7 +167,7 @@ function DateNav({ date, onChange }) {
         value={date}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Selected date"
-        className="rounded-lg bg-transparent px-2 py-1.5 text-sm text-slate-100 outline-none [color-scheme:dark]"
+        className="rounded-lg bg-transparent px-2 py-1.5 text-sm text-slate-100 outline-none"
       />
       <Button variant="subtle" className="px-2" aria-label="Next day" onClick={() => onChange(addDays(date, 1))}>
         <ChevronRight size={18} />
