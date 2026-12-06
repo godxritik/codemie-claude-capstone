@@ -108,7 +108,7 @@ export default function App() {
       <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-300/80">Day Planner</p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-300">Day Planner</p>
             <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">My Day Timetable</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2 no-print">
