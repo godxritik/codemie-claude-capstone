@@ -1,4 +1,8 @@
 /** @type {import('tailwindcss').Config} */
+// TIME-30: themeable shades read CSS variables defined in src/index.css (dark in :root, light under
+// html[data-theme="light"]); every other shade keeps its fixed hex value.
+const v = (name) => `rgb(var(--tt-${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
@@ -11,12 +15,13 @@ export default {
       // health/break/general chips stay inside this palette. `sky`/`violet`/`pink`/`fuchsia` are
       // only given values where categoryMeta.js or the decorative blobs still reference them.
       colors: {
+        white: v('white'),
         brand: {
           50: '#f0f6f6',
           100: '#dceaea',
           200: '#bcd8d9',
-          300: '#aecfd0',
-          400: '#8bb9bb',
+          300: v('brand-300'),
+          400: v('brand-400'),
           500: '#76ABAE',
           600: '#5f9094',
           700: '#4c747a',
@@ -24,49 +29,49 @@ export default {
           900: '#2a4347',
         },
         slate: {
-          50: '#f6f3ec',
-          100: '#EFE8DD',
-          200: '#d8d0c0',
-          300: '#bfb6a3',
-          400: '#a39b89',
-          500: '#8c8575',
-          600: '#6b6456',
-          700: '#4a5560',
-          800: '#3c4550',
-          900: '#303841',
-          950: '#1c2127',
+          50: v('slate-50'),
+          100: v('slate-100'),
+          200: v('slate-200'),
+          300: v('slate-300'),
+          400: v('slate-400'),
+          500: v('slate-500'),
+          600: v('slate-600'),
+          700: v('slate-700'),
+          800: v('slate-800'),
+          900: v('slate-900'),
+          950: v('slate-950'),
         },
         rose: {
-          200: '#ffd0ba',
-          300: '#ffab85',
+          200: v('rose-200'),
+          300: v('rose-300'),
           400: '#ff7a4d',
           500: '#FF5722',
           600: '#e6481a',
         },
         amber: {
-          200: '#ffdcc2',
-          300: '#ffbd8f',
+          200: v('amber-200'),
+          300: v('amber-300'),
           400: '#ff9c5c',
           500: '#ff7a33',
         },
         emerald: {
-          200: '#dcebeb',
-          300: '#c3dddd',
+          200: v('emerald-200'),
+          300: v('emerald-300'),
           400: '#aecfd0',
           500: '#9cc5c7',
         },
         sky: {
-          300: '#aecfd0',
+          300: v('sky-300'),
           400: '#8bb9bb',
           500: '#76ABAE',
         },
         violet: {
-          300: '#8bb9bb',
+          300: v('violet-300'),
           400: '#5f9094',
           500: '#4c747a',
         },
         pink: {
-          300: '#ffcdb8',
+          300: v('pink-300'),
           400: '#ffb499',
           500: '#ff9c7a',
         },
