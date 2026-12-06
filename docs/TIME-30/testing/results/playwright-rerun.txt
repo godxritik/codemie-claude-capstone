@@ -1,0 +1,90 @@
+
+Running 5 tests using 1 worker
+
+  x  1 e2e\theme-toggle.spec.js:235:3 › AC8 TC-19 toggle label meets 4.5:1 (dark) (350ms)
+  ok 2 e2e\theme-toggle.spec.js:235:3 › AC8 TC-19 toggle label meets 4.5:1 (light) (369ms)
+  x  3 e2e\theme-toggle.spec.js:259:1 › AC8 TC-16 Work chip text meets 4.5:1 in light theme (404ms)
+  x  4 e2e\theme-toggle.spec.js:267:1 › AC8 TC-17 other category chips meet 4.5:1 in both themes (498ms)
+  x  5 e2e\theme-toggle.spec.js:282:1 › AC8 TC-18 Day Planner eyebrow meets 4.5:1 in light theme (390ms)
+
+
+  1) e2e\theme-toggle.spec.js:235:3 › AC8 TC-19 toggle label meets 4.5:1 (dark) ────────────────────
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    2.5588932719561877
+
+      237 |     await useTheme(page, t);
+      238 |     await page.mouse.move(0, 0);
+    > 239 |     expect(await contrast(toggle(page))).toBeGreaterThanOrEqual(4.5);
+          |                                          ^
+      240 |   });
+      241 |
+      242 |   test(`AC10 TC-21 toggle is hidden in print (${t})`, async ({ page }) => {
+        at C:\Users\RitikGaur\Desktop\Claude-code-capstone\tests\e2e\theme-toggle.spec.js:239:42
+
+    Error Context: test-results\theme-toggle-AC8-TC-19-toggle-label-meets-4-5-1-dark-\error-context.md
+
+  2) e2e\theme-toggle.spec.js:259:1 › AC8 TC-16 Work chip text meets 4.5:1 in light theme ──────────
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    3.62541207735255
+
+      262 |   await useTheme(page, 'light');
+      263 |   const chip = page.locator('li', { hasText: 'Plan sprint' }).getByText('Work', { exact: true });
+    > 264 |   expect(await contrast(chip)).toBeGreaterThanOrEqual(4.5);
+          |                                ^
+      265 | });
+      266 |
+      267 | test('AC8 TC-17 other category chips meet 4.5:1 in both themes', async ({ page, request }) => {
+        at C:\Users\RitikGaur\Desktop\Claude-code-capstone\tests\e2e\theme-toggle.spec.js:264:32
+
+    Error Context: test-results\theme-toggle-AC8-TC-16-Wor-fc90c--meets-4-5-1-in-light-theme\error-context.md
+
+  3) e2e\theme-toggle.spec.js:267:1 › AC8 TC-17 other category chips meet 4.5:1 in both themes ─────
+
+    Error: Break chip (light)
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    4.313815846947618
+
+      275 |     for (const [title, , label] of cats) {
+      276 |       const chip = page.locator('li', { hasText: title }).getByText(label, { exact: true });
+    > 277 |       expect.soft(await contrast(chip), `${label} chip (${t})`).toBeGreaterThanOrEqual(4.5);
+          |                                                                 ^
+      278 |     }
+      279 |   }
+      280 | });
+        at C:\Users\RitikGaur\Desktop\Claude-code-capstone\tests\e2e\theme-toggle.spec.js:277:65
+
+    Error Context: test-results\theme-toggle-AC8-TC-17-oth-7509f-s-meet-4-5-1-in-both-themes\error-context.md
+
+  4) e2e\theme-toggle.spec.js:282:1 › AC8 TC-18 Day Planner eyebrow meets 4.5:1 in light theme ─────
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    4.2114710586705595
+
+      283 |   await page.goto('/');
+      284 |   await useTheme(page, 'light');
+    > 285 |   expect(await contrast(page.getByText('Day Planner', { exact: true }))).toBeGreaterThanOrEqual(4.5);
+          |                                                                          ^
+      286 | });
+      287 |
+      288 | test('AC9 TC-20 no colour transition runs under reduced motion', async ({ page }) => {
+        at C:\Users\RitikGaur\Desktop\Claude-code-capstone\tests\e2e\theme-toggle.spec.js:285:74
+
+    Error Context: test-results\theme-toggle-AC8-TC-18-Day-c35cc--meets-4-5-1-in-light-theme\error-context.md
+
+  4 failed
+    e2e\theme-toggle.spec.js:235:3 › AC8 TC-19 toggle label meets 4.5:1 (dark) ─────────────────────
+    e2e\theme-toggle.spec.js:259:1 › AC8 TC-16 Work chip text meets 4.5:1 in light theme ───────────
+    e2e\theme-toggle.spec.js:267:1 › AC8 TC-17 other category chips meet 4.5:1 in both themes ──────
+    e2e\theme-toggle.spec.js:282:1 › AC8 TC-18 Day Planner eyebrow meets 4.5:1 in light theme ──────
+  1 passed (4.9s)
